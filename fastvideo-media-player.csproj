@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- FastVideo Media Player for macOS. shared/ = the sources of the Windows player (Mac differences behind #if MACOS), mac/ = what
+       only the Mac has, native/ = Objective-C++ (window, Metal, CoreAudio, DeckLink), built first by native/build.sh. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <DebugType>embedded</DebugType>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <AssemblyName>fastvideo-media-player</AssemblyName>
+    <RootNamespace>CuePlayer</RootNamespace>
+    <!-- the number of the Windows version it corresponds to -->
+    <Version>0.1.0.77</Version>
+    <AssemblyVersion>0.1.0.77</AssemblyVersion>
+    <FileVersion>0.1.0.77</FileVersion>
+    <Authors>Peter Aellig</Authors>
+    <Product>FastVideo Media Player</Product>
+    <DefineConstants>$(DefineConstants);MACOS</DefineConstants>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="shared/*.cs;mac/*.cs" />
+    <!-- C# bindings for FFmpeg 8.1, the same as on Windows -->
+    <PackageReference Include="FFmpeg.AutoGen" Version="8.1.0" />
+    <EmbeddedResource Include="ui/*" LogicalName="ui/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="mac/bridge.js" LogicalName="ui/bridge.js" />
+  </ItemGroup>
+</Project>

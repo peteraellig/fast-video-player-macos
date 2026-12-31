@@ -1,0 +1,26 @@
+FastVideo Media Player for macOS - third-party components
+=========================================================
+
+FastVideo Media Player by Peter Aellig uses the following components. The licence texts are in this folder.
+
+1. Open Media Transport (OMT) - libomt.dylib, libvmx.dylib
+   Sending the picture and sound as OMT; libvmx also decodes the pictures of VMX files (vMix recordings).
+   Licence: MIT, see OMT-LICENSE.txt.
+
+2. NDI(R)
+   Sending the picture and sound as NDI. The NDI runtime is NOT part of this program: it is used when it is installed
+   on the Mac (NDI Tools or NDI SDK from https://ndi.video). NDI(R) is a registered trademark of Vizrt NDI AB.
+
+3. Blackmagic Design DeckLink API
+   SDI output through DeckLink / UltraStudio devices. The driver (Blackmagic Desktop Video) is NOT part of this program.
+   DeckLink and UltraStudio are trademarks of Blackmagic Design Pty. Ltd.
+
+4. FFmpeg 8.1.3 (LGPL build) - Contents/Frameworks (libavformat, libavcodec, libavutil, libswresample, libswscale, libavfilter)
+   Reading and decoding all media files; pictures of H.264, HEVC, ProRes, VP9 and AV1 through VideoToolbox of macOS.
+   Licence: GNU Lesser General Public License, version 2.1 or later, see FFmpeg-LGPL-2.1.txt. Source code: https://ffmpeg.org,
+   configuration and checksum: FFmpeg-BUILD.txt and third_party/build-ffmpeg-macos.sh of the player's source code.
+   Unchanged, linked dynamically; the libraries can be replaced by other builds of the same version.
+   C# bindings: FFmpeg.AutoGen 8.1.0 (LGPL-3.0, https://github.com/Ruslan-B/FFmpeg.AutoGen), see LGPL-3.0.txt.
+
+5. .NET (Microsoft)
+   The program contains the .NET runtime. Licence: MIT, see dotnet-LICENSE.txt and dotnet-ThirdPartyNotices.txt.
