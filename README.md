@@ -1,9 +1,11 @@
 # FastVideo Media Player for macOS
 
-**Version 0.1.0.77** · Apple silicon · macOS 14 or later · [Windows version](https://github.com/peteraellig/fast-video-player)
+**Version 0.1.0.77** Â· Apple silicon Â· macOS 14 or later Â· [Windows version](https://github.com/peteraellig/fast-video-player)
 
 A playout tool for single clips or a cue list, sending over **OMT** or **NDI**, **HDMI**
 (second monitor, full screen) and **SDI** (Blackmagic DeckLink / UltraStudio), with local listening. Both platforms share the same playlists (`.cuelist`) and the same HTTP remote control.
+
+![FastVideo Media Player for macOS with a two-clip playlist and a cued video in the output preview](screenshot.png)
 
 Needs a Mac with Apple silicon and macOS 14 or newer. NDI needs NDI Tools (https://ndi.video), SDI needs Blackmagic Desktop Video.
 
@@ -26,4 +28,4 @@ Needs the .NET SDK 10 (`~/.dotnet` or in PATH), the Xcode command line tools and
 
 ## License
 
-[BSD Zero Clause License](LICENSE) · [Third-party notices](mac/THIRD-PARTY-NOTICES.txt)
+[BSD Zero Clause License](LICENSE) Â· [Third-party notices](mac/THIRD-PARTY-NOTICES.txt)
